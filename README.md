@@ -15,9 +15,9 @@ It is the code behind [Kobkrit.com](https://kobkrit.com) EP.7 (video and Thai wr
 
 > ภาษาไทย: โค้ดทดลอง Loop Transformer ตัวจิ๋ว ประกอบคลิป Kobkrit.com EP.7 ผลสรุปคือ วนช่วยเรื่องคิดหลายขั้น ไม่ช่วยเรื่องความจำ และผลแกว่งมากตามเลขสุ่ม รันรอบเดียวเชื่อไม่ได้
 
-## Results (H100, 24 Nov 2026)
+## Results (H100, 24 Nov and 2 Dec 2026)
 
-### 1. Follow the arrows (multi-step reasoning, 3 seeds)
+### 1. Follow the arrows (multi-step reasoning, 3 seeds; 10 seeds for the six main setups)
 
 Each example is a map of 16 boxes, where every box points to another one. Questions ask where you end up after 1 to 8 steps from a start box. The map is new in every example, so the model has to chain the steps inside one forward pass. Random guessing scores about 6%.
 
@@ -33,6 +33,21 @@ Each example is a map of 16 boxes, where every box points to another one. Questi
 | 4×2 | 788K | 8 layers | 55.1 / 57.4 / 54.1 | **55.5** |
 | 8×1 | 1.58M | 8 layers | 54.3 / 73.9 / 74.5 | **67.6** |
 | 16×1 | 3.15M | 16 layers | 45.7 / 98.4 / 100 | **81.4** |
+
+**10 seeds** (round 2, `jobs2.txt`) for the six main setups. The video uses the first 3 seeds.
+
+| Setup | Mean (%) | Median (%) | Min–max (%) |
+|---|---|---|---|
+| 2×1 | 33.9 | 33.0 | 30.5–37.7 |
+| 2×4 | 62.6 | 58.0 | 32.5–97.4 |
+| 4×1 | 55.4 | 55.9 | 42.0–68.0 |
+| 4×2 | 67.1 | 62.2 | 54.1–89.4 |
+| 8×1 | 73.3 | 73.0 | 54.3–96.4 |
+| 1×8 | 84.8 | 95.6 | 46.8–100 |
+
+Paired by seed (10 seeds): 2×4 beats 2×1 in 9/10, 4×2 beats 4×1 in 9/10. Against 8×1 (same compute): 1×8 wins 7/10, 4×2 4/10, 2×4 3/10.
+
+With 3 seeds:
 
 - **Same parameters, more loops:**
   - 1×1 → 1×8 and 4×1 → 4×2 improve in every seed.
@@ -64,7 +79,7 @@ The models are trained on TinyStories, a dataset of short English children's sto
 
 The validation stories that also appear in the training shard (1,550 of them) are removed first.
 
-### 4. Adding a loop to SmolLM2-135M (2–3 seeds)
+### 4. Adding a loop to SmolLM2-135M (3 seeds)
 
 In [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M), layers 8–23 run extra passes.
 
@@ -74,16 +89,16 @@ In [SmolLM2-135M](https://huggingface.co/HuggingFaceTB/SmolLM2-135M), layers 8�
 | Setup | Mean accuracy over hops 1–6 (%) |
 |---|---|
 | No loop, 1,200 steps | 79.4 / 89.0 / 87.8 |
-| No loop, 1,840 steps (same compute as 2 passes) | 79.0 / 86.9 |
-| 2 passes | 90.0 / 69.3 |
-| 3 passes | 67.9 / 78.6 |
+| No loop, 1,840 steps (same compute as 2 passes) | 79.0 / 86.9 / 92.7 |
+| 2 passes | 90.0 / 69.3 / 65.1 |
+| 3 passes | 67.9 / 78.6 / 93.0 |
 
 Inconclusive: the spread between seeds is larger than any difference between setups.
 
 ### Caveats
 
 - **Seed variance:** 2×4 scored 32.5%, 70.4% and 97.4% with three seeds. Do not trust a single run, including any of these.
-- **Mac vs H100:** the first runs on an Apple M3 Max (MPS, one seed, in `results_mac_first_try/`) did not reproduce on the H100: 4×1 scored 64% on the Mac and 45–47% on the server. The cause is not known yet. A `--fp32` check is queued in `jobs2.txt`.
+- **Mac vs H100:** the first runs on an Apple M3 Max (MPS, one seed, in `results_mac_first_try/`) did not match the first 3 server seeds: 4×1 scored 64% on the Mac and 45–47% on the server. With 10 server seeds, 4×1 ranges from 42% to 68%, which includes the Mac's 64%, so most of the gap is seed variance (the two machines draw different random numbers). A no-bf16 check (`--fp32`, seed 0) gave 4×1 68.1%, 4×2 61.2% and 2×8 42.5%, all inside the bf16 seed spread. 2×8 (87% on the Mac, 34–46% on the server) is still unexplained.
 - **Small and short:** the models are tiny and training is short. Several curves were still rising at the end.
 
 ## Run it yourself
