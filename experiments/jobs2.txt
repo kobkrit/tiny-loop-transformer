@@ -1,0 +1,48 @@
+run.py --task chase --steps 8000 --k 2 --L 1 --seed 3
+run.py --task chase --steps 8000 --k 4 --L 1 --seed 3
+run.py --task chase --steps 8000 --k 8 --L 1 --seed 3
+run.py --task chase --steps 8000 --k 2 --L 4 --seed 3
+run.py --task chase --steps 8000 --k 4 --L 2 --seed 3
+run.py --task chase --steps 8000 --k 1 --L 8 --seed 3
+run.py --task chase --steps 8000 --k 2 --L 1 --seed 4
+run.py --task chase --steps 8000 --k 4 --L 1 --seed 4
+run.py --task chase --steps 8000 --k 8 --L 1 --seed 4
+run.py --task chase --steps 8000 --k 2 --L 4 --seed 4
+run.py --task chase --steps 8000 --k 4 --L 2 --seed 4
+run.py --task chase --steps 8000 --k 1 --L 8 --seed 4
+run.py --task chase --steps 8000 --k 2 --L 1 --seed 5
+run.py --task chase --steps 8000 --k 4 --L 1 --seed 5
+run.py --task chase --steps 8000 --k 8 --L 1 --seed 5
+run.py --task chase --steps 8000 --k 2 --L 4 --seed 5
+run.py --task chase --steps 8000 --k 4 --L 2 --seed 5
+run.py --task chase --steps 8000 --k 1 --L 8 --seed 5
+retrofit.py --steps 1200 --passes 2 --seed 2
+retrofit.py --steps 1840 --passes 1 --seed 2 --tag _isocompute
+retrofit.py --steps 1200 --passes 3 --seed 2
+run.py --task chase --steps 8000 --k 4 --L 1 --seed 0 --fp32 --tag _fp32
+run.py --task chase --steps 8000 --k 4 --L 2 --seed 0 --fp32 --tag _fp32
+run.py --task chase --steps 8000 --k 2 --L 8 --seed 0 --fp32 --tag _fp32
+run.py --task chase --steps 8000 --k 2 --L 1 --seed 6
+run.py --task chase --steps 8000 --k 4 --L 1 --seed 6
+run.py --task chase --steps 8000 --k 8 --L 1 --seed 6
+run.py --task chase --steps 8000 --k 2 --L 4 --seed 6
+run.py --task chase --steps 8000 --k 4 --L 2 --seed 6
+run.py --task chase --steps 8000 --k 1 --L 8 --seed 6
+run.py --task chase --steps 8000 --k 2 --L 1 --seed 7
+run.py --task chase --steps 8000 --k 4 --L 1 --seed 7
+run.py --task chase --steps 8000 --k 8 --L 1 --seed 7
+run.py --task chase --steps 8000 --k 2 --L 4 --seed 7
+run.py --task chase --steps 8000 --k 4 --L 2 --seed 7
+run.py --task chase --steps 8000 --k 1 --L 8 --seed 7
+run.py --task chase --steps 8000 --k 2 --L 1 --seed 8
+run.py --task chase --steps 8000 --k 4 --L 1 --seed 8
+run.py --task chase --steps 8000 --k 8 --L 1 --seed 8
+run.py --task chase --steps 8000 --k 2 --L 4 --seed 8
+run.py --task chase --steps 8000 --k 4 --L 2 --seed 8
+run.py --task chase --steps 8000 --k 1 --L 8 --seed 8
+run.py --task chase --steps 8000 --k 2 --L 1 --seed 9
+run.py --task chase --steps 8000 --k 4 --L 1 --seed 9
+run.py --task chase --steps 8000 --k 8 --L 1 --seed 9
+run.py --task chase --steps 8000 --k 2 --L 4 --seed 9
+run.py --task chase --steps 8000 --k 4 --L 2 --seed 9
+run.py --task chase --steps 8000 --k 1 --L 8 --seed 9

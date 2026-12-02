@@ -1,0 +1,6 @@
+# Versions used for the published results (H100, CUDA 13). Newer versions should work.
+torch>=2.4        # used 2.13.0
+transformers      # used 5.14.1, only for retrofit.py (SmolLM2)
+tokenizers        # used 0.22.2, only for prep_lm.py
+numpy             # used 2.2.6
+pyarrow           # used 25.0.1, only for prep_lm.py
